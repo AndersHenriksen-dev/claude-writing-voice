@@ -36,6 +36,9 @@ writing. The answers are his own and stay on his machine, so these numbers are w
 | Describing how something works | 35.8 | 73 | 0% | 8.1 | 0.8 | 0.0 |
 | All of it together | 29.1 | 73 | 3% | 4.7 | 1.9 | 0.1 |
 
+Short text, such as a chat message, a hint or a status line, has its own measured numbers further down, in the
+section on short text.
+
 The last three columns are counts per 100 words, from the word lists in `writing_rules.json` at the plugin root,
 and bold spans are zero in every register.
 
@@ -77,6 +80,40 @@ the 23 comes in under nine words. Seven answers end by handing the next move to 
 question, such as do let me know what works for you, or can I book you for a meeting. Five more end on the
 consequence of what was just said with a hedge inside it, such as this means that my work is probably 15 times
 faster. Two end on a bracketed aside to the reader.
+
+## Short text
+
+Short text is measured on its own, over 30 chat messages he wrote to an agent while building a set of browser games,
+which is 937 words of requests, questions and go-aheads that stay on his side like the 23 answers do. They come out
+at 23.4 words a sentence with the longest at 64, 18 per cent of sentences under nine words, 2.3 first person and 2.3
+hedges per 100 words and almost no contrast, which lands right on the chat row of the table above, so that row is the
+target for anything short and the long-form rows are not.
+
+Short sentences are part of his voice when the text is short, and he has said as much himself, so a hint or a status
+line can be one plain sentence of six words. What carries over from the messages:
+
+- The ask or the answer comes first, often opening with please, yes or a question, and the reason follows in the same
+  sentence with and, so or if.
+- Questions are common, in 11 of the 30 messages, and they are tentative, with a maybe, an or something like that, or
+  an or do you disagree at the end.
+- The reader is you and he is I, even in a message of two lines.
+- Colons and semicolons almost never appear, and a list is one sentence held together by commas and a final and.
+
+Lowercase openings (10 of 30), missing full stops (15 of 30) and typos are the speed of a chat box and stay out of
+anything published, which gets normal capitals and punctuation.
+
+Applied to the text inside an app or a game, that gives these rules:
+
+- Buttons, tabs, menu items, axis titles and form labels are names, one to four words in sentence case with no full
+  stop, and the voice leaves them alone.
+- A hint, caption, status line or error message is one or two sentences in the chat register, joined with and, so, if
+  or since where a generated version would reach for a colon, a semicolon or a dash.
+- A fragment such as "Fewest positions, longest solutions." becomes a sentence with a verb in it, unless it is a label.
+- Key bindings read as an instruction, such as press L to call liar and N to deal, and never as a list after Keys.
+- Numbers stay as digits and units stay next to them, the same as in long text.
+
+There are no samples of him writing interface text by hand, so these rules are the chat register carried over to it,
+and the first batch of interface text he corrects by hand is the sample to measure next.
 
 ## The words he reaches for
 
