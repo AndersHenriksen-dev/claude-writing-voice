@@ -297,6 +297,27 @@ def deny(reason: str) -> None:
     sys.exit(0)
 
 
+def inside(root: Path, path: str) -> bool:
+    """Say whether the file being written belongs to the repo that asked for the check.
+
+    The opt-in file asks for every markdown write in its own repo, and a session rooted in one repo can write
+    anywhere on the machine, so a file outside it is left alone exactly as a repo that never opted in is.
+
+    Args:
+        root: The repo the call belongs to.
+        path: The file the call is about to write, absolute or relative to the working directory.
+
+    Returns:
+        True when the file sits inside that repo.
+    """
+    target = Path(path) if Path(path).is_absolute() else root / path
+    try:
+        target.resolve().relative_to(root.resolve())
+    except (OSError, ValueError):
+        return False
+    return True
+
+
 def marked_opted_out(text: str) -> bool:
     """Say whether the opt-out line stands on a line of its own.
 
@@ -423,11 +444,12 @@ def main() -> int:
         payload = json.loads(read_payload() or "{}")
     except json.JSONDecodeError:
         return 0
-    opt_in = opt_in_file(project_root(payload))
+    root = project_root(payload)
+    opt_in = opt_in_file(root)
     if not opt_in.is_file():
         return 0
     path, text = markdown_in_call(payload)
-    if not path or not text.strip() or opts_out(path, text):
+    if not path or not text.strip() or not inside(root, path) or opts_out(path, text):
         return 0
     findings = review(text, read_rules(opt_in))
     if any(finding.blocking for finding in findings):
